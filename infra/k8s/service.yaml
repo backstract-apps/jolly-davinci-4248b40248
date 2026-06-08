@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jolly-davinci-4248b40248-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: jolly-davinci-4248b40248
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

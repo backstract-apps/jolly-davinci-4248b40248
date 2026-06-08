@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jolly-davinci-4248b40248-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-75f85b-coll-52dc6d73f7e74a949f3e6f0b76cb0d39/ # e.g. /infallible-naveen-... jolly-davinci-4248b40248/
+  scaleTargetRef:
+    name: jolly-davinci-4248b40248-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jolly-davinci-4248b40248-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
